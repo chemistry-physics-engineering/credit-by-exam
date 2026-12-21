@@ -6,7 +6,8 @@
   var KEY = 'cbe-state-v' + C.version;
   var byId = {};
   L.items.forEach(function (it) { if (byId[it.id]) { console.warn('duplicate id', it.id); } byId[it.id] = it; });
-  var PREFIX = { clep: 'CLEP', ab: 'AB', bc: 'BC', p1: 'P1', p2: 'P2', cm: 'CM', ce: 'CE', 'ch-precalc': 'PRE', 'ch-calc1': 'C1', 'ch-calc2': 'C2', 'ch-calc3': 'C3', 'ch-chem1': 'CHEM' };
+  var PREFIX = { clep: 'CLEP', ab: 'AB', bc: 'BC', p1: 'P1', p2: 'P2', cm: 'CM', ce: 'CE', 'ch-precalc': 'PRE', 'ch-calc1': 'C1', 'ch-calc2': 'C2', 'ch-calc3': 'C3', 'ch-chem1': 'CHEM',
+    'ch-calg': 'CALG', 'ch-de': 'DE', 'ch-la': 'LA', 'ch-stat': 'STAT', 'ch-chem2': 'CHEM2', 'ch-orgo1': 'ORGO', 'ch-statics': 'STX', 'ch-dynamics': 'DYN', 'ch-mom': 'MOM', 'ch-circuits': 'CIRC', 'ch-thermo': 'THRM' };
 
   // ------------------------------------------------------------------ state (kept in localStorage so a reload resumes)
   function fresh() {
@@ -43,8 +44,10 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function typeset(node, tries) {
     tries = tries || 0;
-    if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([node]).catch(function (e) { console.warn(e); }); }
-    else if (tries < 100) { setTimeout(function () { typeset(node, tries + 1); }, 150); }
+    // MathJax measures fonts from the page, so a node typeset before it is attached comes out with NaN sizes. Wait until it is attached.
+    var ready = window.MathJax && MathJax.typesetPromise && node.isConnected;
+    if (ready) { MathJax.typesetPromise([node]).catch(function (e) { console.warn(e); }); }
+    else if (tries < 100) { setTimeout(function () { typeset(node, tries + 1); }, node.isConnected ? 150 : 30); }
   }
   function top() { window.scrollTo(0, 0); }
   function exam() { return C.exams[S.exam]; }

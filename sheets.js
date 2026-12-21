@@ -64,11 +64,18 @@ window.CBE_SHEETS = (function () {
     ['Na', 11, 22.99], ['Mg', 12, 24.31], ['Al', 13, 26.98], ['Si', 14, 28.09], ['P', 15, 30.97], ['S', 16, 32.06], ['Cl', 17, 35.45], ['Ar', 18, 39.95], ['K', 19, 39.10], ['Ca', 20, 40.08],
     ['Ti', 22, 47.87], ['Cr', 24, 52.00], ['Mn', 25, 54.94], ['Fe', 26, 55.85], ['Co', 27, 58.93], ['Ni', 28, 58.69], ['Cu', 29, 63.55], ['Zn', 30, 65.38], ['Br', 35, 79.90], ['Kr', 36, 83.80],
     ['Ag', 47, 107.87], ['Sn', 50, 118.71], ['I', 53, 126.90], ['Ba', 56, 137.33], ['Au', 79, 196.97], ['Hg', 80, 200.59], ['Pb', 82, 207.2]];
-  var chem = sec('Constants', ['N_A = 6.022 \\times 10^{23}\\ \\mathrm{mol^{-1}}', 'R = 0.08206\\ \\mathrm{L\\,atm/(mol\\,K)} = 8.314\\ \\mathrm{J/(mol\\,K)}', 'h = 6.626 \\times 10^{-34}\\ \\mathrm{J\\,s}',
+  var chem = sec('Constants', ['N_A = 6.022 \\times 10^{23}\\ \\mathrm{mol^{-1}}', 'R = 0.08206\\ \\mathrm{L\\,atm/(mol\\,K)}', 'R = 8.314\\ \\mathrm{J/(mol\\,K)}', 'h = 6.626 \\times 10^{-34}\\ \\mathrm{J\\,s}',
       'c = 2.998 \\times 10^{8}\\ \\mathrm{m/s}', '1\\ \\mathrm{atm} = 760\\ \\mathrm{mmHg} = 101.3\\ \\mathrm{kPa}', 'T(\\mathrm{K}) = T(^\\circ\\mathrm{C}) + 273.15', 'c_{\\text{water}} = 4.184\\ \\mathrm{J/(g\\,^\\circ C)}']) +
     sec('Equations', ['PV = nRT', '\\dfrac{P_1V_1}{T_1} = \\dfrac{P_2V_2}{T_2}', 'P_{\\text{total}} = \\textstyle\\sum P_i, \\; P_i = X_i P_{\\text{total}}', 'q = mc\\Delta T',
-      '\\Delta H^\\circ_{rxn} = \\textstyle\\sum \\Delta H^\\circ_f(\\text{products}) - \\sum \\Delta H^\\circ_f(\\text{reactants})', 'E = h\\nu, \\; c = \\lambda\\nu', 'M = \\dfrac{\\text{mol solute}}{\\text{L solution}}', 'M_1V_1 = M_2V_2']) +
+      '\\Delta H^\\circ_{rxn} = \\textstyle\\sum \\Delta H^\\circ_f(\\text{prod.})', '\\qquad\\quad - \\textstyle\\sum \\Delta H^\\circ_f(\\text{react.})', 'E = h\\nu, \\; c = \\lambda\\nu', 'M = \\dfrac{\\text{mol solute}}{\\text{L solution}}', 'M_1V_1 = M_2V_2']) +
     '<h3>Periodic table (selected)</h3><div class="ptable">' + EL.map(function (e) { return '<div><span>' + e[1] + '</span><b>' + e[0] + '</b><span>' + e[2] + '</span></div>'; }).join('') + '</div>';
 
-  return { math: { html: math }, physA: { html: physA }, physC: { html: physC }, chem: { html: chem } };
+  var chem2 = sec('Electrochemistry and acids', ['F = 96\\,485\\ \\mathrm{C/mol}', 'K_w = 1.0 \\times 10^{-14}\\ \\text{at } 25^\\circ\\mathrm{C}', '\\dfrac{2.303\\,RT}{F} = 0.0592\\ \\mathrm{V}\\ \\text{at } 25^\\circ\\mathrm{C}', '\\mathrm{pH} = -\\log[\\mathrm{H^+}]']) + chem;
+  var eng = '<p class="note">Constants and geometry only. Real engineering course finals vary; many allow one page of your own notes.</p>' +
+    sec('Constants and units', ['g = 9.81\\ \\mathrm{m/s^2}', '1\\ \\mathrm{MPa} = 10^6\\ \\mathrm{Pa} = 1\\ \\mathrm{N/mm^2}', '1\\ \\mathrm{GPa} = 10^9\\ \\mathrm{Pa}',
+      'R_{\\text{air}} = 0.287\\ \\mathrm{kJ/(kg\\,K)}', 'c_{p,\\text{air}} = 1.005\\ \\mathrm{kJ/(kg\\,K)},\\; k = 1.4', 'c_{\\text{water}} = 4.18\\ \\mathrm{kJ/(kg\\,K)}', 'T(\\mathrm{K}) = T(^\\circ\\mathrm{C}) + 273.15']) +
+    sec('Geometry', ['A_{\\text{circle}} = \\pi r^2 = \\tfrac{\\pi}{4}d^2', 'I_{\\text{rect, centroid}} = \\tfrac{1}{12}bh^3', 'I_{\\text{circle, centroid}} = \\tfrac{\\pi}{64}d^4,\\; J = \\tfrac{\\pi}{32}d^4',
+      '\\text{Triangle centroid: } \\tfrac{h}{3} \\text{ from base}', 'I_{\\text{disk}} = \\tfrac12 mr^2,\\; I_{\\text{rod, end}} = \\tfrac13 mL^2']) +
+    sec('Trigonometry', ['\\sin^2\\theta + \\cos^2\\theta = 1', 'c^2 = a^2 + b^2 - 2ab\\cos C', '\\dfrac{\\sin A}{a} = \\dfrac{\\sin B}{b}']);
+  return { math: { html: math }, physA: { html: physA }, physC: { html: physC }, chem: { html: chem }, chem2: { html: chem2 }, eng: { html: eng } };
 })();

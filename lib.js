@@ -4,14 +4,20 @@ window.CBE = (function () {
   'use strict';
   var items = [];
 
+  // Inside $...$, write < and > as TeX \lt / \gt. The page inserts question text as HTML, where a bare "<x" would start a tag
+  // and swallow the rest of the math (for example $-1<x<5$).
+  function tex(s) {
+    return typeof s !== 'string' ? s : s.replace(/\$[^$]*\$/g, function (m) { return m.replace(/</g, '\\lt ').replace(/>/g, '\\gt '); });
+  }
+
   // Multiple choice: the right answer is written first; the page shuffles the order.
   // c = 1 when the question needs a calculator (it is only drawn into calculator parts).
   function M(id, t, lv, c, q, right, wrong, fig) {
-    items.push({ id: id, t: t, lv: lv, c: c, type: 'mc', q: q, opts: [right].concat(wrong), fig: fig || null });
+    items.push({ id: id, t: t, lv: lv, c: c, type: 'mc', q: tex(q), opts: [right].concat(wrong).map(tex), fig: fig || null });
   }
   // Number entry: graded within a relative tolerance (default 1%).
   function N(id, t, lv, c, q, ans, unit, tol, fig) {
-    items.push({ id: id, t: t, lv: lv, c: c, type: 'num', q: q, ans: ans, unit: unit || '', tol: tol || 0.01, fig: fig || null });
+    items.push({ id: id, t: t, lv: lv, c: c, type: 'num', q: tex(q), ans: ans, unit: unit || '', tol: tol || 0.01, fig: fig || null });
   }
 
   // ---------------------------------------------------------------- SVG plot for "the graph of f' is shown" questions

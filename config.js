@@ -28,7 +28,9 @@ window.CBE_CONFIG = {
     { key: 'describes', type: 'radio', label: 'Which best describes you?', required: true,
       options: ['High school junior', 'High school senior', 'Incoming college freshman', 'Current college student', 'Military or veteran', 'Parent of a student'] },
     { key: 'exam', type: 'radio', label: 'Which exam are you aiming for?', required: true,
-      options: ['CLEP Calculus (first semester calculus)', 'AP Calculus AB', 'AP Calculus BC', 'AP Physics Algebra-Based', 'AP Physics Calculus-Based', 'Challenge Department Exam', 'Not sure yet'] },
+      options: ['CLEP Calculus (first semester calculus)', 'AP Calculus AB', 'AP Calculus BC', 'AP Physics Algebra-Based', 'AP Physics Calculus-Based', 'Challenge Department Exam', 'Not sure yet'],
+      // What the student sees; the form still receives the option text above.
+      labels: { 'Not sure yet': 'Not sure yet (this will skip the diagnostic exam)' } },
     { key: 'college', type: 'paragraph', label: 'Enter the college you currently attend OR list colleges you applied for.', required: true },
     { key: 'checked', type: 'radio', label: 'Have you checked whether your college gives credit for this exam?', required: true,
       options: ['Yes, and I know the minimum score', "Yes, but I don't know the minimum score", "No, I'd like help checking", 'Yes, my department allows me to challenge the course'] },
@@ -54,13 +56,12 @@ window.CBE_CONFIG = {
     'AP Physics Algebra-Based': ['p1', 'p2'],
     'AP Physics Calculus-Based': ['cm', 'ce'],
     'Challenge Department Exam': ['ch-precalc', 'ch-calc1', 'ch-calc2', 'ch-calc3', 'p1', 'cm', 'p2', 'ce', 'ch-chem1'],
-    'Not sure yet': ['clep', 'ch-precalc', 'p1', 'ch-chem1']
+    'Not sure yet': []          // empty: skip the diagnostic, send the intake and go straight to booking
   },
   pickLabel: {
     'AP Physics Algebra-Based': 'Which AP Physics exam?',
     'AP Physics Calculus-Based': 'Which AP Physics C exam?',
-    'Challenge Department Exam': 'Which course do you want to challenge?',
-    'Not sure yet': 'Which subject should the diagnostic cover?'
+    'Challenge Department Exam': 'Which course do you want to challenge?'
   },
 
   // ---- Exams. Each part draws [topic, how many, allowed levels]. calc: whether the built-in calculator is allowed.

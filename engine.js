@@ -109,7 +109,7 @@
             fs.classList.remove('invalid'); err.textContent = '';
             save();
           });
-          add(fs, el('label', { class: 'choice', for: id }, inp, el('span', { text: o })));
+          add(fs, el('label', { class: 'choice', for: id }, inp, el('span', { text: (q.labels && q.labels[o]) || o })));
         });
       } else {
         add(fs, el('label', { class: 'qlabel', for: 'in-' + q.key }, lbl));
@@ -163,6 +163,11 @@
         first.scrollIntoView({ block: 'center' });
         var f = first.querySelector('input, textarea'); if (f) { f.focus({ preventScroll: true }); }
         return;
+      }
+      if (!r.length) {   // "Not sure yet": no diagnostic; send the intake and go straight to booking
+        S.exam = null; S.order = []; S.answers = {}; S.rid = makeRid(); S.startedAt = null; S.finishedAt = Date.now();
+        S.sent = false; S.partialSent = false; S.stage = 'done'; sendState = 'idle';
+        save(); render(); top(); return;
       }
       S.exam = r.length > 1 ? S.pick : r[0];
       S.stage = 'rules';
@@ -238,7 +243,7 @@
     var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
     var r = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(5)) : [0, 0, 0, 0, 0].map(function () { return Math.random() * 256; });
     for (var i = 0; i < 5; i++) { s += abc[Math.floor(r[i]) % abc.length]; }
-    return (PREFIX[S.exam] || 'X') + '-' + s;
+    return (S.exam ? PREFIX[S.exam] || 'X' : 'NS') + '-' + s;
   }
   function startExam() {
     var ex = exam();
@@ -505,6 +510,10 @@
     return pct >= 75 ? 'Strong (likely ready after focused review)' : pct >= 55 ? 'Close (a few topics to learn)' : pct >= 35 ? 'Partial (a solid course of study needed)' : 'Starting point (most topics are new)';
   }
   function resultsText(partial) {
+    if (!S.exam) {
+      return { text: ['CREDIT BY EXAM DIAGNOSTIC (v' + C.version + ')', 'Reference: ' + (S.rid || 'none'),
+        'Exam: none. The student chose "Not sure yet", so the diagnostic was skipped.', 'Device: ' + browser()].join('\n'), right: 0, total: 0, pct: 0 };
+    }
     var ex = exam(), lines = [], res = S.order.map(function (o) { return { o: o, g: gradeOne(o) }; });
     var right = res.filter(function (r) { return r.g === 'right'; }).length, blank = res.filter(function (r) { return r.g === 'blank'; }).length;
     var pct = res.length ? Math.round(100 * right / res.length) : 0;
@@ -583,11 +592,12 @@
   function calLink() {
     var ex = exam();
     var q = new URLSearchParams();
+    var note = ex ? 'Diagnostic finished: ' + ex.short + '. Result ID ' + S.rid + '.' : 'Not sure which exam yet (no diagnostic taken). Reference ' + S.rid + '.';
     if (S.intake.name) { q.set('name', S.intake.name.trim()); }
     if (S.intake.email) { q.set('email', S.intake.email.trim()); }
-    q.set('notes', 'Diagnostic finished: ' + ex.short + '. Result ID ' + S.rid + '.');
+    q.set('notes', note);
     q.set('metadata[resultId]', S.rid || '');
-    q.set('metadata[exam]', S.exam || '');
+    q.set('metadata[exam]', S.exam || 'none');
     return C.calUrl + '?' + q.toString();
   }
   function showDone() {
@@ -596,7 +606,7 @@
     if (!S.sent && sendState === 'idle') { send(); return; }
     var ex = exam();
     clear(app);
-    var card = el('div', { class: 'card' }, el('p', { class: 'eyebrow', text: ex.short + ' \u00b7 Result ID ' + S.rid }));
+    var card = el('div', { class: 'card' }, el('p', { class: 'eyebrow', text: ex ? ex.short + ' \u00b7 Result ID ' + S.rid : 'Credit by Exam Coaching' }));
     add(app, card);
     if (!S.sent && sendState === 'sending') {
       add(card, el('h1', { text: 'Sending your results\u2026' }), el('p', { class: 'sub', text: 'This takes a second. Please keep this tab open.' }));
@@ -625,8 +635,9 @@
     var redirectNote = el('p', { class: 'small' }, 'Taking you to the booking page in ', count, ' seconds. ',
       el('button', { type: 'button', class: 'quiet', style: 'min-height:32px;padding:2px 8px', text: 'Stay on this page', onclick: function () { stopRedirect(); redirectNote.textContent = 'Use the button above when you\u2019re ready.'; } }));
     add(card,
-      el('p', { class: 'big-ok', text: 'Your results are in. Thank you, ' + firstName() + '!' }),
-      el('p', { text: 'Ken has your answers already, so there\u2019s nothing to copy or send. Last step: pick a time for a free 30-minute call to go over what you know, what you\u2019d need to learn, and how long it would take.' }),
+      el('p', { class: 'big-ok', text: ex ? 'Your results are in. Thank you, ' + firstName() + '!' : 'Thanks, ' + firstName() + '! Ken has your answers.' }),
+      el('p', { text: ex ? 'Ken has your answers already, so there\u2019s nothing to copy or send. Last step: pick a time for a free 30-minute call to go over what you know, what you\u2019d need to learn, and how long it would take.'
+        : 'Since you\u2019re not sure which exam yet, there\u2019s no diagnostic to take. Last step: pick a time for a free 30-minute call, and Ken will help you choose the exam that saves you the most.' }),
       el('div', { class: 'row', style: 'margin:16px 0 8px' }, el('a', { class: 'btn primary', href: calLink(), text: 'Book my free call', onclick: stopRedirect })),
       redirectNote,
       el('p', { class: 'small', style: 'margin-top:22px' }, 'Questions? Email ', el('span', { class: 'addr', text: C.contactEmail }), '.'),

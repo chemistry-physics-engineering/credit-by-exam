@@ -14,7 +14,7 @@
 
   // ---------------------------------------------------------------- polynomial and rational functions
   M('PC-PL-01', 'poly', 'P', 0, r`What are the zeros of $f(x)=x^3-4x$?`, r`$-2,\ 0,\ 2$`, [r`$0,\ 4$`, r`$-4,\ 0,\ 4$`, r`$0,\ 2$`]);
-  M('PC-PL-02', 'poly', 'P', 0, r`What is the horizontal asymptote of $f(x)=\dfrac{2x^2+1}{x^2-9}$?`, '$y=2$', ['$y=0$', r`$y=-\tfrac19$`, '$x=\pm 3$']);
+  M('PC-PL-02', 'poly', 'P', 0, r`What is the horizontal asymptote of $f(x)=\dfrac{2x^2+1}{x^2-9}$?`, '$y=2$', ['$y=0$', r`$y=-\tfrac19$`, r`$x=\pm 3$`]);
   M('PC-PL-03', 'poly', 'P', 0, r`What is the remainder when $x^3-2x+4$ is divided by $x-2$?`, '$8$', ['$0$', '$4$', '$-8$']);
   M('PC-PL-04', 'poly', 'P', 0, r`Describe the end behavior of $f(x)=-2x^5+3x^2-1$.`, 'Rises to the left, falls to the right', ['Falls to the left, rises to the right', 'Falls on both sides', 'Rises on both sides']);
   N('PC-PL-05', 'poly', 'P', 1, r`$x^3-2x-5=0$ has one real solution. Find it.`, 2.0945514815423265, '', 0.005);

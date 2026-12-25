@@ -41,7 +41,7 @@
   M('DE-2-03', 'de2', 'DE', 0, r`What is the general solution of $y''-4y'+4y=0$?`, r`$y=(c_1+c_2x)e^{2x}$`, [r`$y=c_1e^{2x}+c_2e^{-2x}$`, r`$y=(c_1+c_2x)e^{-2x}$`, r`$y=c_1\cos 2x+c_2\sin 2x$`]);
   M('DE-2-04', 'de2', 'DE', 0, r`Using undetermined coefficients on $y''-y=e^{x}$, the correct form to try for $y_p$ is`, r`$Axe^{x}$`, [r`$Ae^{x}$`, r`$Ax^2e^{x}$`, r`$Ae^{x}+B$`]);
   M('DE-2-05', 'de2', 'DE', 0, r`A particular solution of $y''+y=3$ is`, '$y_p=3$', ['$y_p=3x$', r`$y_p=3\sin x$`, r`$y_p=\tfrac13$`]);
-  M('DE-2-06', 'de2', 'DE', 0, r`What is the general solution of the Cauchy\u2013Euler equation $x^2y''-2xy'-4y=0$ for $x>0$?`, r`$y=c_1x^{4}+c_2x^{-1}$`, [r`$y=c_1x^{-4}+c_2x$`, r`$y=c_1e^{4x}+c_2e^{-x}$`, r`$y=c_1x^{2}+c_2x^{-2}$`]);
+  M('DE-2-06', 'de2', 'DE', 0, r`What is the general solution of the Cauchy–Euler equation $x^2y''-2xy'-4y=0$ for $x>0$?`, r`$y=c_1x^{4}+c_2x^{-1}$`, [r`$y=c_1x^{-4}+c_2x$`, r`$y=c_1e^{4x}+c_2e^{-x}$`, r`$y=c_1x^{2}+c_2x^{-2}$`]);
   M('DE-2-07', 'de2', 'DE', 0, r`What is the Wronskian of $e^{x}$ and $e^{2x}$?`, r`$e^{3x}$`, [r`$-e^{3x}$`, r`$e^{2x}$`, '$0$']);
   N('DE-V-01', 'de_vib', 'DE', 0, 'A 2 kg mass hangs on a spring with k = 50 N/m and no damping. What is the angular frequency of its free oscillation?', 5, 'rad/s');
   M('DE-V-02', 'de_vib', 'DE', 0, r`The motion $x''+6x'+9x=0$ is`, 'critically damped', ['underdamped', 'overdamped', 'undamped']);
